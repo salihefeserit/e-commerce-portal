@@ -1,12 +1,14 @@
-</div> <!-- Close main container -->
+<%@ taglib uri="http://java.sun.com/jsp/jstl/fmt" prefix="fmt" %>
+<fmt:setLocale value="${sessionScope.lang}"/>
+<fmt:setBundle basename="messages" var="msg"/>
+</div> <!-- Close custom-main-container -->
 
-<footer class="bg-dark text-white text-center py-4 mt-5">
+<footer class="custom-footer text-center">
     <div class="container">
-        <p class="mb-0">&copy; 2026 E-Commerce Store. All Rights Reserved.</p>
+        <p class="mb-0"><fmt:message key="footer.rights" bundle="${msg}"/></p>
     </div>
 </footer>
 
-<!-- Bootstrap JS -->
 <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
 </body>
 </html>

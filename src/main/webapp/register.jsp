@@ -1,46 +1,49 @@
 <%@ page contentType="text/html;charset=UTF-8" language="java" %>
 <%@ taglib uri="http://java.sun.com/jsp/jstl/core" prefix="c" %>
+<%@ taglib uri="http://java.sun.com/jsp/jstl/fmt" prefix="fmt" %>
 <jsp:include page="includes/header.jsp" />
+<fmt:setLocale value="${sessionScope.lang}"/>
+<fmt:setBundle basename="messages" var="msg"/>
 
 <div class="row justify-content-center">
-    <div class="col-md-8 col-lg-6">
-        <div class="card shadow border-0 mt-4">
-            <div class="card-header bg-success text-white text-center py-3">
-                <h4 class="mb-0"><i class="bi bi-person-plus"></i> Register</h4>
+    <div class="col-md-6 col-lg-5 col-xl-4">
+        <div class="custom-auth-card mt-4">
+            <div class="card-header">
+                <h4><i class="bi bi-person-plus"></i> <fmt:message key="register.title" bundle="${msg}"/></h4>
             </div>
-            <div class="card-body p-4">
+            <div class="card-body custom-form">
                 <c:if test="${not empty requestScope.error}">
                     <div class="alert alert-danger">${requestScope.error}</div>
                 </c:if>
-                
+
                 <form action="${pageContext.request.contextPath}/register" method="post">
                     <div class="mb-3">
-                        <label for="fullName" class="form-label">Full Name *</label>
+                        <label for="fullName" class="form-label"><fmt:message key="register.fullname" bundle="${msg}"/></label>
                         <input type="text" class="form-control" id="fullName" name="fullName" required>
                     </div>
                     <div class="mb-3">
-                        <label for="email" class="form-label">Email address *</label>
+                        <label for="email" class="form-label"><fmt:message key="register.email" bundle="${msg}"/></label>
                         <input type="email" class="form-control" id="email" name="email" required>
                     </div>
                     <div class="mb-3">
-                        <label for="password" class="form-label">Password *</label>
+                        <label for="password" class="form-label"><fmt:message key="register.password" bundle="${msg}"/></label>
                         <input type="password" class="form-control" id="password" name="password" required minlength="6">
                     </div>
                     <div class="mb-3">
-                        <label for="phone" class="form-label">Phone Number</label>
+                        <label for="phone" class="form-label"><fmt:message key="register.phone" bundle="${msg}"/></label>
                         <input type="tel" class="form-control" id="phone" name="phone">
                     </div>
                     <div class="mb-4">
-                        <label for="address" class="form-label">Delivery Address</label>
+                        <label for="address" class="form-label"><fmt:message key="register.address" bundle="${msg}"/></label>
                         <textarea class="form-control" id="address" name="address" rows="3"></textarea>
                     </div>
                     <div class="d-grid">
-                        <button type="submit" class="btn btn-success btn-lg">Create Account</button>
+                        <button type="submit" class="btn-custom-blue" style="padding: 12px; font-size: 17px;"><fmt:message key="register.submit" bundle="${msg}"/></button>
                     </div>
                 </form>
             </div>
-            <div class="card-footer bg-light text-center py-3">
-                <p class="mb-0">Already have an account? <a href="${pageContext.request.contextPath}/login" class="text-success fw-bold text-decoration-none">Login here</a></p>
+            <div class="card-footer">
+                <p class="mb-0"><fmt:message key="register.hasaccount" bundle="${msg}"/> <a href="${pageContext.request.contextPath}/login"><fmt:message key="register.loginhere" bundle="${msg}"/></a></p>
             </div>
         </div>
     </div>
